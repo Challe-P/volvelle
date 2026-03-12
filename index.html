@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🜁🜃🜂🜄🜀</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #110a03;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IM Fell English', serif;
+    gap: 1.5rem;
+    padding: 1rem;
+  }
+  h1 {
+    font-family: 'Cinzel Decorative', serif;
+    color: #d4924a;
+    font-size: clamp(1rem, 4vw, 1.5rem);
+    letter-spacing: 0.35em;
+    text-shadow: 0 0 30px rgba(180,100,30,0.5);
+  }
+  .hint {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    color: #6b4020;
+    letter-spacing: 0.25em;
+    animation: flicker 3s ease-in-out infinite;
+  }
+  @keyframes flicker { 0%,100%{opacity:.5} 50%{opacity:.9} }
+
+  .wrap {
+    position: relative;
+    width: min(480px, 92vw);
+    height: min(480px, 92vw);
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+  .wrap:active { cursor: grabbing; }
+  .wrap svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  #top {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* ── Legend ── */
+  .legend-wrap {
+    max-width: 440px;
+    width: 100%;
+  }
+  .legend-toggle {
+    display: none;
+  }
+  .legend-body {
+    display: none;
+    background: linear-gradient(160deg, #160c04, #0d0804);
+    border: 1px solid #2c1a08;
+    border-top: none;
+    padding: 1rem 1.5rem;
+    gap: 1.5rem;
+    grid-template-columns: 1fr 1fr;
+  }
+  .legend-body.open { display: grid; }
+  .legend-section h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    color: #5a3015;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    border-bottom: 1px solid #2c1a08;
+    padding-bottom: 0.3rem;
+  }
+  .legend-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-bottom: 0.35rem;
+  }
+  .legend-sym {
+    font-size: 1.1rem;
+    color: #d4924a;
+    min-width: 1.4rem;
+    text-align: center;
+    line-height: 1;
+  }
+  .legend-sv {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.8rem;
+    color: #a08050;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="wrap">
+
+  <!-- BASE DISK — static, carries all the text -->
+  <svg id="base" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bg" cx="40%" cy="38%">
+        <stop offset="0%"   stop-color="#3a1e09"/>
+        <stop offset="55%"  stop-color="#241408"/>
+        <stop offset="100%" stop-color="#110904"/>
+      </radialGradient>
+      <radialGradient id="rim" cx="50%" cy="50%" r="50%">
+        <stop offset="72%"  stop-color="transparent"/>
+        <stop offset="88%"  stop-color="#5a3015" stop-opacity=".5"/>
+        <stop offset="97%"  stop-color="#9b6030" stop-opacity=".9"/>
+        <stop offset="100%" stop-color="#c8782a"/>
+      </radialGradient>
+      <radialGradient id="verd" cx="35%" cy="30%">
+        <stop offset="0%"   stop-color="#1e4a3a" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#1e4a3a" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%"   stop-color="#c8822a" stop-opacity=".5"/>
+        <stop offset="35%"  stop-color="#8b4a18" stop-opacity=".35"/>
+        <stop offset="70%"  stop-color="#4a2010" stop-opacity=".15"/>
+        <stop offset="100%" stop-color="#1a0e05" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="eng">
+        <feDropShadow dx=".4" dy=".8" stdDeviation=".5" flood-color="#000" flood-opacity=".9"/>
+        <feDropShadow dx="-.2" dy="-.2" stdDeviation=".3" flood-color="#d4924a" flood-opacity=".3"/>
+      </filter>
+    </defs>
+
+    <!-- Disk body -->
+    <circle cx="250" cy="250" r="240" fill="url(#bg)"/>
+    <circle cx="250" cy="250" r="240" fill="url(#verd)"/>
+    <circle cx="250" cy="250" r="240" fill="url(#rim)"/>
+    <circle cx="250" cy="250" r="130" fill="url(#centerGlow)"/>
+
+    <!-- Rim rings -->
+    <circle cx="250" cy="250" r="238" fill="none" stroke="#c8782a" stroke-width="2.5" opacity=".85"/>
+    <circle cx="250" cy="250" r="231" fill="none" stroke="#5a3015" stroke-width=".8"  opacity=".6"/>
+    <circle cx="250" cy="250" r="223" fill="none" stroke="#8b5a2b" stroke-width="1.5" opacity=".3" stroke-dasharray="3 10"/>
+
+    <!-- Sun — rising (top) -->
+    <g filter="url(#eng)" opacity=".75">
+      <path d="M210,52 A40,40 0 0,1 290,52" fill="none" stroke="#c9982a" stroke-width="2"/>
+      <circle cx="250" cy="52" r="6" fill="#c9982a"/>
+      <circle cx="250" cy="52" r="10" fill="none" stroke="#c9982a" stroke-width="1"/>
+      <line x1="250" y1="14"  x2="250" y2="32"  stroke="#c9982a" stroke-width="1.5"/>
+      <line x1="225" y1="20"  x2="232" y2="36"  stroke="#c9982a" stroke-width="1.2"/>
+      <line x1="275" y1="20"  x2="268" y2="36"  stroke="#c9982a" stroke-width="1.2"/>
+      <line x1="204" y1="35"  x2="215" y2="47"  stroke="#c9982a" stroke-width="1"/>
+      <line x1="296" y1="35"  x2="285" y2="47"  stroke="#c9982a" stroke-width="1"/>
+      <line x1="188" y1="52"  x2="203" y2="52"  stroke="#c9982a" stroke-width="1"/>
+      <line x1="312" y1="52"  x2="297" y2="52"  stroke="#c9982a" stroke-width="1"/>
+    </g>
+    <!-- Sun — setting (bottom) -->
+    <g filter="url(#eng)" opacity=".5">
+      <path d="M210,448 A40,40 0 0,0 290,448" fill="none" stroke="#7a3a10" stroke-width="2"/>
+      <circle cx="250" cy="448" r="5" fill="#7a3a10"/>
+      <circle cx="250" cy="448" r="9"  fill="none" stroke="#7a3a10" stroke-width="1"/>
+      <line x1="250" y1="486" x2="250" y2="468" stroke="#7a3a10" stroke-width="1.5"/>
+      <line x1="225" y1="480" x2="232" y2="464" stroke="#7a3a10" stroke-width="1.2"/>
+      <line x1="275" y1="480" x2="268" y2="464" stroke="#7a3a10" stroke-width="1.2"/>
+      <line x1="204" y1="465" x2="215" y2="453" stroke="#7a3a10" stroke-width="1"/>
+      <line x1="296" y1="465" x2="285" y2="453" stroke="#7a3a10" stroke-width="1"/>
+    </g>
+
+    <!-- Sun — zenit (right) -->
+    <g filter="url(#eng)" opacity=".7">
+      <circle cx="468" cy="250" r="6"  fill="#c9982a"/>
+      <circle cx="468" cy="250" r="10" fill="none" stroke="#c9982a" stroke-width="1"/>
+    </g>
+
+    <!-- Moon — zenit (left) -->
+    <g filter="url(#eng)" opacity=".65">
+      <path d="M22,232 A14,14 0 1,1 22,256 A8,8 0 1,0 22,232Z"
+            fill="#7a6030" stroke="none"/>
+      <path d="M22,232 A14,14 0 1,1 22,256 A8,8 0 1,0 22,232Z"
+            fill="none" stroke="#c9982a" stroke-width="1"/>
+    </g>
+
+    <!-- ── PENTAGRAM with five elements ── -->
+    <g filter="url(#eng)">
+      <path d="M 250.0,32.0 L 378.1,426.4 L 42.7,182.6 L 457.3,182.6 L 121.9,426.4 L 250.0,32.0 Z"
+            fill="none" stroke="#8b5a2b" stroke-width="1.2" opacity=".55"/>
+      <circle cx="250" cy="250" r="218" fill="none" stroke="#5a3015" stroke-width=".6" opacity=".3" stroke-dasharray="2 12"/>
+      <text x="250" y="32"  text-anchor="middle" dominant-baseline="middle" font-size="18" fill="#d4924a" opacity=".9">🜀</text>
+      <text x="457" y="183" text-anchor="middle" dominant-baseline="middle" font-size="18" fill="#c8a858" opacity=".85">🜁</text>
+      <text x="378" y="426" text-anchor="middle" dominant-baseline="middle" font-size="18" fill="#c8a858" opacity=".85">🜃</text>
+      <text x="122" y="426" text-anchor="middle" dominant-baseline="middle" font-size="18" fill="#c8a858" opacity=".85">🜄</text>
+      <text x="43"  y="183" text-anchor="middle" dominant-baseline="middle" font-size="18" fill="#c8a858" opacity=".85">🜂</text>
+    </g>
+
+    <!-- Data rings -->
+    <circle cx="250" cy="250" r="170" fill="none" stroke="#2c1a08" stroke-width="1"  opacity=".6"/>
+    <circle cx="250" cy="250" r="140" fill="none" stroke="#2c1a08" stroke-width=".8" opacity=".45"/>
+    <circle cx="250" cy="250" r="110" fill="none" stroke="#2c1a08" stroke-width=".7" opacity=".35"/>
+
+    <!-- DATA TEXT groups (populated by JS) -->
+    <g id="compRing" font-family="'IM Fell English', serif" font-size="13" fill="#e8c878" filter="url(#eng)"></g>
+    <g id="verbRing" font-family="'IM Fell English', serif" font-size="11" fill="#b89038" filter="url(#eng)"></g>
+
+    <!-- Center pip -->
+    <circle cx="250" cy="250" r="8"   fill="#1a0e05" stroke="#5a3015" stroke-width=".8" opacity=".8"/>
+    <circle cx="250" cy="250" r="3"   fill="#3d2010"/>
+    <circle cx="250" cy="250" r="1.5" fill="#7a5030"/>
+  </svg>
+
+  <!-- TOP DISK — rotates, has holes that reveal text below -->
+  <svg id="top" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="topBg" cx="42%" cy="38%">
+        <stop offset="0%"   stop-color="#7a4520" stop-opacity="1"/>
+        <stop offset="60%"  stop-color="#5a3010" stop-opacity="1"/>
+        <stop offset="100%" stop-color="#3a1e08" stop-opacity="1"/>
+      </radialGradient>
+      <filter id="metalTexture" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65 0.15" numOctaves="4" seed="3" result="noise"/>
+        <feColorMatrix type="saturate" values="0" in="noise" result="grey"/>
+        <feBlend in="SourceGraphic" in2="grey" mode="overlay" result="blend"/>
+        <feComposite in="blend" in2="SourceGraphic" operator="in"/>
+      </filter>
+      <radialGradient id="glassHole" cx="35%" cy="30%" r="70%">
+        <stop offset="0%"   stop-color="#c8a878" stop-opacity=".18"/>
+        <stop offset="60%"  stop-color="#7a4a20" stop-opacity=".08"/>
+        <stop offset="100%" stop-color="#2a1008" stop-opacity=".22"/>
+      </radialGradient>
+      <!-- Strong green diamond glass -->
+      <radialGradient id="glassDiamond" cx="30%" cy="25%" r="75%">
+        <stop offset="0%"   stop-color="#70f0a0" stop-opacity=".65"/>
+        <stop offset="55%"  stop-color="#1a8a45" stop-opacity=".45"/>
+        <stop offset="100%" stop-color="#042510" stop-opacity=".6"/>
+      </radialGradient>
+      <radialGradient id="topRim" cx="50%" cy="50%" r="50%">
+        <stop offset="68%"  stop-color="transparent"/>
+        <stop offset="83%"  stop-color="#5a3015" stop-opacity=".4"/>
+        <stop offset="94%"  stop-color="#8b5a2b" stop-opacity=".8"/>
+        <stop offset="100%" stop-color="#b8732a"/>
+      </radialGradient>
+      <radialGradient id="topVerd" cx="58%" cy="35%">
+        <stop offset="0%"   stop-color="#1e4a3a" stop-opacity=".28"/>
+        <stop offset="100%" stop-color="#1e4a3a" stop-opacity="0"/>
+      </radialGradient>
+      <mask id="holeMask">
+        <circle cx="250" cy="250" r="200" fill="white"/>
+        <circle cx="185" cy="93"  r="22" fill="black"/>
+        <circle cx="315" cy="93"  r="22" fill="black"/>
+        <circle cx="250" cy="360" r="22" fill="black"/>
+        <circle cx="250" cy="420" r="22" fill="black"/>
+        <polygon points="405,232 423,250 405,268 387,250" fill="black"/>
+        <polygon points="368,183 386,201 368,219 350,201" fill="black"/>
+        <polygon points="107,173 125,191 107,209  89,191" fill="black"/>
+        <polygon points="122,232 140,250 122,268 104,250" fill="black"/>
+        <polygon points="107,291 125,309 107,327  89,309" fill="black"/>
+        <polygon points="160,323 178,341 160,359 142,341" fill="black"/>
+        <polygon points="360,342 378,360 360,378 342,360" fill="black"/>
+        <polygon points="368,281 386,299 368,317 350,299" fill="black"/>
+      </mask>
+      <marker id="arrowGold" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L6,3 Z" fill="none" stroke="#c8a050" stroke-width="1.2" opacity=".85"/>
+      </marker>
+    </defs>
+
+    <!-- Full disk WITH holes masked out -->
+    <g mask="url(#holeMask)">
+      <circle cx="250" cy="250" r="200" fill="url(#topBg)"/>
+      <circle cx="250" cy="250" r="200" fill="url(#topVerd)"/>
+      <circle cx="250" cy="250" r="200" fill="url(#topRim)"/>
+      <circle cx="250" cy="250" r="200" fill="url(#topBg)" filter="url(#metalTexture)" opacity=".18"/>
+
+      <!-- Engraved lines from comp holes to center, then center to verb to subj -->
+      <g stroke="#c8a050" stroke-width="1.5" opacity=".65">
+        <!-- Full lines -->
+        <line x1="185" y1="93"  x2="250" y2="250"/>
+        <line x1="315" y1="93"  x2="250" y2="250"/>
+        <line x1="250" y1="250" x2="250" y2="360"/>
+        <line x1="250" y1="360" x2="250" y2="420"/>
+      </g>
+      <!-- Arrows at midpoints, pointing in direction of flow -->
+      <g stroke="#c8a050" stroke-width="1.5" opacity=".85">
+        <!-- comp1→center: arrow pointing toward (250,250) -->
+        <line x1="209.8" y1="153.0" x2="225.2" y2="190.0" marker-end="url(#arrowGold)"/>
+        <!-- comp2→center: arrow pointing toward (250,250) -->
+        <line x1="290.2" y1="153.0" x2="274.8" y2="190.0" marker-end="url(#arrowGold)"/>
+        <!-- center→verb: arrow pointing down toward verb -->
+        <line x1="250" y1="285" x2="250" y2="320" marker-end="url(#arrowGold)"/>
+        <!-- verb→subj: arrow pointing down toward subj, midpoint at y=390 -->
+        <line x1="250" y1="378" x2="250" y2="393" marker-end="url(#arrowGold)"/>
+      </g>
+    </g>
+
+    <!-- Glass overlay on round holes -->
+    <circle cx="185" cy="93"  r="22" fill="url(#glassHole)" stroke="#c8a050" stroke-width=".6" opacity=".7"/>
+    <circle cx="315" cy="93"  r="22" fill="url(#glassHole)" stroke="#c8a050" stroke-width=".6" opacity=".7"/>
+    <circle cx="250" cy="360" r="22" fill="url(#glassHole)" stroke="#c8a050" stroke-width=".6" opacity=".7"/>
+    <circle cx="250" cy="420" r="22" fill="url(#glassHole)" stroke="#c8a050" stroke-width=".6" opacity=".7"/>
+
+    <!-- Green glass overlay on diamond holes -->
+    <polygon points="405,232 423,250 405,268 387,250" fill="url(#glassDiamond)" stroke="#30d060" stroke-width=".8" opacity=".9"/>
+    <polygon points="368,183 386,201 368,219 350,201" fill="url(#glassDiamond)" stroke="#30d060" stroke-width=".8" opacity=".9"/>
+    <polygon points="107,173 125,191 107,209  89,191" fill="url(#glassDiamond)" stroke="#30d060" stroke-width=".8" opacity=".9"/>
+    <polygon points="122,232 140,250 122,268 104,250" fill="url(#glassDiamond)" stroke="#30d060" stroke-width=".8" opacity=".9"/>
+    <polygon points="107,291 125,309 107,327  89,309" fill="url(#glassDiamond)" stroke="#30d060" stroke-width=".8" opacity=".9"/>
+    <polygon points="160,323 178,341 160,359 142,341" fill="url(#glassDiamond)" stroke="#30d060" stroke-width=".8" opacity=".9"/>
+    <polygon points="360,342 378,360 360,378 342,360" fill="url(#glassDiamond)" stroke="#30d060" stroke-width=".8" opacity=".9"/>
+    <polygon points="368,281 386,299 368,317 350,299" fill="url(#glassDiamond)" stroke="#30d060" stroke-width=".8" opacity=".9"/>
+
+    <!-- Hole rim rings -->
+    <g fill="none" stroke="#6b3d1a" stroke-width="2" opacity=".85">
+      <circle cx="185" cy="93"  r="22"/>
+      <circle cx="315" cy="93"  r="22"/>
+      <circle cx="250" cy="360" r="22"/>
+      <circle cx="250" cy="420" r="22"/>
+    </g>
+    <g fill="none" stroke="#3d2010" stroke-width="1" opacity=".6">
+      <circle cx="185" cy="93"  r="25"/>
+      <circle cx="315" cy="93"  r="25"/>
+      <circle cx="250" cy="360" r="25"/>
+      <circle cx="250" cy="420" r="25"/>
+    </g>
+
+    <!-- Diamond hole rims -->
+    <g fill="none" stroke="#6b3d1a" stroke-width="1.5" opacity=".8">
+      <polygon points="405,235 420,250 405,265 390,250"/>
+      <polygon points="368,186 383,201 368,216 353,201"/>
+      <polygon points="107,176 122,191 107,206  92,191"/>
+      <polygon points="122,235 137,250 122,265 107,250"/>
+      <polygon points="107,294 122,309 107,324  92,309"/>
+      <polygon points="160,326 175,341 160,356 145,341"/>
+      <polygon points="360,345 375,360 360,375 345,360"/>
+      <polygon points="368,284 383,299 368,314 353,299"/>
+    </g>
+    <g fill="none" stroke="#3d2010" stroke-width=".7" opacity=".5">
+      <polygon points="405,232 423,250 405,268 387,250"/>
+      <polygon points="368,183 386,201 368,219 350,201"/>
+      <polygon points="107,173 125,191 107,209  89,191"/>
+      <polygon points="122,232 140,250 122,268 104,250"/>
+      <polygon points="107,291 125,309 107,327  89,309"/>
+      <polygon points="160,323 178,341 160,359 142,341"/>
+      <polygon points="360,342 378,360 360,378 342,360"/>
+      <polygon points="368,281 386,299 368,317 350,299"/>
+    </g>
+
+    <!-- Outer rim rings -->
+    <circle cx="250" cy="250" r="200" fill="none" stroke="#c8782a" stroke-width="2"   opacity=".8"/>
+    <circle cx="250" cy="250" r="195" fill="none" stroke="#5a3015" stroke-width=".8"  opacity=".5"/>
+    <circle cx="250" cy="250" r="188" fill="none" stroke="#8b5a2b" stroke-width="1.2" opacity=".3" stroke-dasharray="3 9"/>
+
+    <!-- Tick marks -->
+    <g id="topTicks" stroke="#7a4a20" stroke-width=".8" opacity=".38"></g>
+
+    <!-- Center pin -->
+    <circle cx="250" cy="250" r="6"   fill="#0d0804" stroke="#5a3015" stroke-width=".8"/>
+    <circle cx="250" cy="250" r="2.5" fill="#1a0e05"/>
+    <!-- Center sigil -->
+    <text x="250" y="250" text-anchor="middle" dominant-baseline="middle"
+          font-size="34" fill="#c9982a" opacity=".85" filter="url(#eng)">🝩</text>
+  </svg>
+
+</div>
+
+<div class="legend-wrap">
+  <button class="legend-toggle" id="legendToggle">Clavis</button>
+  <div class="legend-body" id="legendBody">
+    <div class="legend-section">
+      <h3>Partes</h3>
+      <div id="legendComp"></div>
+    </div>
+    <div class="legend-section">
+      <h3>Verba</h3>
+      <div id="legendVerb"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const COMP = ['♂', '♀', '⚸', '✞', '🜨'];
+const VERB = ['🝠', '🝣', '🝛', '🝢', '🝤', '🝟', '🝝', '🝞'];
+
+const LEGEND_COMP = [
+  { sym: '♂', la: 'Vir'        },
+  { sym: '♀', la: 'Femina'    },
+  { sym: '⚸', la: 'Daemon'    },
+  { sym: '✞', la: 'Angelus'   },
+  { sym: '🜨', la: 'Locus'     },
+  { sym: '☿', la: 'Perfectus' },
+  { sym: '🜔', la: 'Sal'       },
+  { sym: '🝩', la: 'Crucibulum'},
+];
+const LEGEND_VERB = [
+  { sym: '🝞', la: 'Sublimare'},
+  { sym: '🝟', la: 'Praecipitare'},
+  { sym: '🝛', la: 'Amalgamare'},
+  { sym: '🝠', la: 'Destillare'},
+  { sym: '🝣', la: 'Purificare'},
+  { sym: '🝤', la: 'Putrescere'},
+  { sym: '🝝', la: 'Stratum super stratum'},
+  { sym: '🝢', la: 'Dissolvere'},
+];
+
+const HOLES = { comp1: 112.5, comp2: 67.5, verb: 270, subj: 270 };
+const CX = 250, CY = 250;
+
+function placeRing(groupId, labels, holeAngle, r, fontSize, fill) {
+  const g = document.getElementById(groupId);
+  const n = labels.length;
+  const step = 360 / n;
+  labels.forEach((lbl, i) => {
+    const worldAngle = holeAngle + i * step;
+    const rad = worldAngle * Math.PI / 180;
+    const x = CX + r * Math.cos(rad);
+    const y = CY - r * Math.sin(rad);
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', x);
+    t.setAttribute('y', y);
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('dominant-baseline', 'middle');
+    t.setAttribute('font-size', fontSize);
+    t.setAttribute('fill', fill);
+    const ang = ((worldAngle % 360) + 360) % 360;
+    const textRot = ang > 180 ? -worldAngle - 90 : -worldAngle + 90;
+    t.setAttribute('transform', `rotate(${textRot}, ${x}, ${y})`);
+    t.textContent = lbl;
+    g.appendChild(t);
+  });
+}
+
+const RING = ['🜨','♀','⚸','☿','♂','🜔','✞','♂','🜨','♀','⚸','☿','♀','🜔','✞','♂'];
+// Verb per rotation: index = rotation step (0-15)
+const VERB_RING = [
+  '🝢', //  0  Dissolvere
+  '🝟', //  1  Praecipitare
+  '🝞', //  2  Sublimare
+  '🝛', //  3  Amalgamare
+  '🝣', //  4  Purificare
+  '🝢', //  5  Dissolvere
+  '🝟', //  6  Praecipitare
+  '🝛', //  7  Amalgamare
+  '🝝', //  8  Stratum super stratum
+  '🝤', //  9  Putrescere
+  '🝝', // 10  Stratum super stratum
+  '🝛', // 11  Amalgamare
+  '🝤', // 12  Putrescere
+  '🝠', // 13  Destillare
+  '🝝', // 14  Stratum super stratum
+  '🝞', // 15  Sublimare
+];
+
+placeRing('compRing', RING, 270, 170, 30, '#e8c878');
+placeRing('verbRing', VERB_RING,   270,   110, 23, '#b89038');
+
+function makeTicks(id, rInner=192, rOuter=200, n=32) {
+  const g = document.getElementById(id);
+  if (!g) return;
+  for (let i = 0; i < n; i++) {
+    const ang = (i / n) * 2 * Math.PI;
+    const major = i % 4 === 0;
+    const ri = major ? rInner - 4 : rInner;
+    const x1 = CX + ri * Math.cos(ang), y1 = CY + ri * Math.sin(ang);
+    const x2 = CX + rOuter * Math.cos(ang), y2 = CY + rOuter * Math.sin(ang);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', x1); line.setAttribute('y1', y1);
+    line.setAttribute('x2', x2); line.setAttribute('y2', y2);
+    line.setAttribute('stroke-width', major ? '1.5' : '0.8');
+    g.appendChild(line);
+  }
+}
+makeTicks('topTicks');
+
+const topDisk = document.getElementById('top');
+const wrap    = document.getElementById('wrap');
+let angle = 0, dragging = false, startA = 0, vel = 0, prevA = 0, prevT = 0, raf = null;
+
+function clientAngle(e) {
+  const b = wrap.getBoundingClientRect();
+  const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+  const src = e.touches ? e.touches[0] : e;
+  return Math.atan2(src.clientY - cy, src.clientX - cx) * 180 / Math.PI;
+}
+
+function applyAngle(a) {
+  angle = a;
+  topDisk.style.transform = `rotate(${a}deg)`;
+}
+
+function buildLegend() {
+  const cEl = document.getElementById('legendComp');
+  LEGEND_COMP.forEach(({sym, la}) => {
+    cEl.innerHTML += `<div class="legend-row"><span class="legend-sym">${sym}</span><span class="legend-sv">${la}</span></div>`;
+  });
+  const vEl = document.getElementById('legendVerb');
+  LEGEND_VERB.forEach(({sym, la}) => {
+    vEl.innerHTML += `<div class="legend-row"><span class="legend-sym">${sym}</span><span class="legend-sv">${la}</span></div>`;
+  });
+}
+buildLegend();
+
+document.getElementById('legendToggle').addEventListener('click', function() {
+  this.classList.toggle('open');
+  document.getElementById('legendBody').classList.toggle('open');
+});
+
+const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+let konamiPos = 0;
+document.addEventListener('keydown', e => {
+  // Konami code takes priority
+  if (e.key === KONAMI[konamiPos]) {
+    konamiPos++;
+    if (konamiPos === KONAMI.length) {
+      konamiPos = 0;
+      revealLegend();
+    }
+    return;
+  }
+  konamiPos = 0;
+
+  // Keyboard rotation
+  if (e.key === 'ArrowLeft' || e.key === 'a') {
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+    snapTo(snapTarget() - 22.5);
+    e.preventDefault();
+  } else if (e.key === 'ArrowRight' || e.key === 'd') {
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+    snapTo(snapTarget() + 22.5);
+    e.preventDefault();
+  }
+});
+
+// Touch swipe sequence: ↑↑↓↓←→←→
+const SWIPE_SEQ = ['up','up','down','down','left','right','left','right'];
+let swipePos = 0;
+let touchStartX = 0, touchStartY = 0;
+
+document.addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  const absDx = Math.abs(dx), absDy = Math.abs(dy);
+  if (Math.max(absDx, absDy) < 30) return; // too short, ignore
+  let dir;
+  if (absDx > absDy) dir = dx > 0 ? 'right' : 'left';
+  else               dir = dy > 0 ? 'down'  : 'up';
+
+  if (dir === SWIPE_SEQ[swipePos]) {
+    swipePos++;
+    if (swipePos === SWIPE_SEQ.length) {
+      swipePos = 0;
+      revealLegend();
+    }
+  } else {
+    swipePos = dir === SWIPE_SEQ[0] ? 1 : 0;
+  }
+}, { passive: true });
+
+function revealLegend() {
+  const toggle = document.getElementById('legendToggle');
+  const body   = document.getElementById('legendBody');
+  toggle.classList.add('open');
+  body.classList.add('open');
+  body.style.transition = 'opacity 0.4s';
+  body.style.opacity = '0';
+  setTimeout(() => body.style.opacity = '1', 50);
+}
+
+wrap.addEventListener('mousedown', e => {
+  dragging = true; vel = 0;
+  if (raf) { cancelAnimationFrame(raf); raf = null; }
+  startA = clientAngle(e) - angle;
+  prevA = angle; prevT = Date.now();
+  e.preventDefault();
+});
+window.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  const now = Date.now(), dt = now - prevT;
+  const na = clientAngle(e) - startA;
+  if (dt > 0) vel = (na - prevA) / dt * 16;
+  prevA = na; prevT = now;
+  applyAngle(na);
+});
+window.addEventListener('mouseup', () => { if (dragging) { dragging = false; coasting(); } });
+
+wrap.addEventListener('touchstart', e => {
+  dragging = true; vel = 0;
+  if (raf) { cancelAnimationFrame(raf); raf = null; }
+  startA = clientAngle(e) - angle;
+  prevA = angle; prevT = Date.now();
+  e.preventDefault();
+}, { passive: false });
+window.addEventListener('touchmove', e => {
+  if (!dragging) return;
+  const now = Date.now(), dt = now - prevT;
+  const na = clientAngle(e) - startA;
+  if (dt > 0) vel = (na - prevA) / dt * 16;
+  prevA = na; prevT = now;
+  applyAngle(na);
+}, { passive: false });
+window.addEventListener('touchend', () => { if (dragging) { dragging = false; coasting(); } });
+
+function snapTarget() {
+  const step = 22.5;
+  return Math.round(angle / step) * step;
+}
+
+function coasting() {
+  if (Math.abs(vel) > 0.3) {
+    vel *= 0.93;
+    applyAngle(angle + vel);
+    raf = requestAnimationFrame(coasting);
+  } else {
+    vel = 0;
+    const target = snapTarget();
+    snapTo(target);
+  }
+}
+
+function snapTo(target) {
+  if (raf) { cancelAnimationFrame(raf); raf = null; }
+  const diff = ((target - angle + 180) % 360) - 180;
+  if (Math.abs(diff) < 0.1) {
+    applyAngle(target);
+    return;
+  }
+  applyAngle(angle + diff * 0.18);
+  raf = requestAnimationFrame(() => snapTo(target));
+}
+
+</script>
+</body>
+</html>
